@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MidGenAI - AI Image Generator & Chat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="logo.svg">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="logo-animation">
+                <div class="logo-circle"></div>
+                <div class="logo-icon">🤖</div>
+            </div>
+            <h2>MidGenAI</h2>
+            <p>Loading AI services...</p>
+            <div class="loading-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <div class="logo-icon">🤖</div>
+                    <span class="logo-text">MidGenAI</span>
+                </div>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-btn active" data-tab="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </button>
+                <button class="nav-btn" data-tab="image">
+                    <i class="fas fa-image"></i>
+                    <span>Image Gen</span>
+                </button>
+                <button class="nav-btn" data-tab="chat">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>AI Chat</span>
+                </button>
+                <button class="nav-btn" data-tab="history">
+                    <i class="fas fa-history"></i>
+                    <span>History</span>
+                </button>
+                <button class="nav-btn" data-tab="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </button>
+            </div>
+            <div class="nav-user">
+                <button class="user-btn" id="userMenuBtn">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- User Menu Dropdown -->
+    <div class="user-dropdown" id="userDropdown">
+        <div class="user-info">
+            <div class="user-avatar-large">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="user-details">
+                <h4>Guest User</h4>
+                <p>Free Plan</p>
+            </div>
+        </div>
+        <div class="user-actions">
+            <button class="dropdown-item">
+                <i class="fas fa-user-edit"></i>
+                Edit Profile
+            </button>
+            <button class="dropdown-item">
+                <i class="fas fa-moon"></i>
+                Dark Mode
+            </button>
+            <button class="dropdown-item" id="clearHistoryBtn">
+                <i class="fas fa-trash-alt"></i>
+                Clear History
+            </button>
+            <button class="dropdown-item">
+                <i class="fas fa-question-circle"></i>
+                Help & Support
+            </button>
+            <button class="dropdown-item">
+                <i class="fas fa-sign-out-alt"></i>
+                Sign Out
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Tab -->
+        <div class="tab-content active" id="homeTab">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">Create with <span class="gradient-text">AI</span></h1>
+                    <p class="hero-subtitle">Generate stunning images and have intelligent conversations with advanced artificial intelligence</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary btn-large" data-tab="image">
+                            <i class="fas fa-magic"></i>
+                            Create Image
+                        </button>
+                        <button class="btn-secondary btn-large" data-tab="chat">
+                            <i class="fas fa-comments"></i>
+                            Start Chat
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-illustration">
+                    <div class="ai-orb"></div>
+                    <div class="floating-elements">
+                        <div class="float-element" style="--delay: 0s">🖼️</div>
+                        <div class="float-element" style="--delay: 0.5s">🎨</div>
+                        <div class="float-element" style="--delay: 1s">🤖</div>
+                        <div class="float-element" style="--delay: 1.5s">✨</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <h2 class="section-title">Powerful AI Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3>Image Generation</h3>
+                        <p>Create unique, high-quality images from text descriptions using advanced AI models</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>AI Conversations</h3>
+                        <p>Have natural conversations with AI that remembers context and understands multiple languages</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Fast Processing</h3>
+                        <p>Get results quickly with optimized AI models and efficient processing</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Mobile Friendly</h3>
+                        <p>Designed specifically for mobile devices with smooth touch interactions</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h2 class="section-title">Quick Actions</h2>
+                <div class="actions-grid">
+                    <button class="action-card" data-tab="image">
+                        <div class="action-icon">
+                            <i class="fas fa-mountain-sun"></i>
+                        </div>
+                        <h4>Landscape</h4>
+                        <p>Create beautiful landscapes</p>
+                    </button>
+                    <button class="action-card" data-tab="image">
+                        <div class="action-icon">
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
+                        <h4>Characters</h4>
+                        <p>Design unique characters</p>
+                    </button>
+                    <button class="action-card" data-tab="chat">
+                        <div class="action-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4>Brainstorm</h4>
+                        <p>Get creative ideas</p>
+                    </button>
+                    <button class="action-card" data-tab="chat">
+                        <div class="action-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h4>Ask Questions</h4>
+                        <p>Get detailed answers</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Generation Tab -->
+        <div class="tab-content" id="imageTab">
+            <div class="tab-header">
+                <h2 class="tab-title">
+                    <i class="fas fa-image"></i>
+                    Image Generator
+                </h2>
+                <p class="tab-subtitle">Create stunning AI-generated images from text descriptions</p>
+            </div>
+
+            <div class="image-generator">
+                <div class="generator-controls">
+                    <div class="prompt-section">
+                        <label for="promptInput" class="input-label">
+                            <i class="fas fa-keyboard"></i>
+                            Image Description
+                        </label>
+                        <textarea 
+                            id="promptInput" 
+                            class="prompt-input" 
+                            placeholder="Describe the image you want to create... Example: A beautiful sunset over mountains with a lake reflecting the colors"
+                            rows="3"
+                        ></textarea>
+                        <div class="input-footer">
+                            <span id="charCount">0/500</span>
+                            <button class="btn-small" id="clearPromptBtn">
+                                <i class="fas fa-times"></i>
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="options-section">
+                        <div class="option-group">
+                            <label class="option-label">
+                                <i class="fas fa-expand-alt"></i>
+                                Aspect Ratio
+                            </label>
+                            <div class="ratio-buttons">
+                                <button class="ratio-btn active" data-ratio="1:1">
+                                    <div class="ratio-preview square"></div>
+                                    <span>Square</span>
+                                    <small>1:1</small>
+                                </button>
+                                <button class="ratio-btn" data-ratio="9:16">
+                                    <div class="ratio-preview portrait"></div>
+                                    <span>Portrait</span>
+                                    <small>9:16</small>
+                                </button>
+                                <button class="ratio-btn" data-ratio="16:9">
+                                    <div class="ratio-preview landscape"></div>
+                                    <span>Landscape</span>
+                                    <small>16:9</small>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <label class="option-label">
+                                <i class="fas fa-sliders-h"></i>
+                                Advanced Settings
+                            </label>
+                            <div class="advanced-settings">
+                                <div class="setting-item">
+                                    <label for="negativePrompt">Negative Prompt</label>
+                                    <input type="text" id="negativePrompt" placeholder="What to exclude from the image...">
+                                </div>
+                                <div class="setting-item">
+                                    <label for="seedInput">Random Seed</label>
+                                    <input type="number" id="seedInput" placeholder="Random number for consistency">
+                                    <button class="btn-small" id="randomSeedBtn">
+                                        <i class="fas fa-dice"></i>
+                                        Random
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="generate-section">
+                        <button class="btn-primary btn-generate" id="generateImageBtn">
+                            <i class="fas fa-magic"></i>
+                            Generate Image
+                            <span class="btn-badge">~15-90s</span>
+                        </button>
+                        <p class="generate-note">
+                            <i class="fas fa-info-circle"></i>
+                            Image generation may take 15-90 seconds depending on complexity
+                        </p>
+                    </div>
+                </div>
+
+                <div class="generator-results">
+                    <div class="results-header">
+                        <h3>
+                            <i class="fas fa-images"></i>
+                            Generated Images
+                        </h3>
+                        <button class="btn-small" id="clearResultsBtn">
+                            <i class="fas fa-trash-alt"></i>
+                            Clear All
+                        </button>
+                    </div>
+                    
+                    <div class="results-container">
+                        <div class="loading-results" id="imageLoading">
+                            <div class="loading-spinner"></div>
+                            <p>Generating your image...</p>
+                            <div class="loading-progress">
+                                <div class="progress-bar"></div>
+                            </div>
+                            <small>This may take up to 90 seconds</small>
+                        </div>
+                        
+                        <div class="empty-results" id="emptyResults">
+                            <div class="empty-icon">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <h4>No images generated yet</h4>
+                            <p>Your generated images will appear here</p>
+                        </div>
+                        
+                        <div class="images-grid" id="imagesGrid">
+                            <!-- Images will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Chat Tab -->
+        <div class="tab-content" id="chatTab">
+            <div class="tab-header">
+                <h2 class="tab-title">
+                    <i class="fas fa-comment-dots"></i>
+                    AI Chat Assistant
+                </h2>
+                <p class="tab-subtitle">Have intelligent conversations with advanced AI models</p>
+            </div>
+
+            <div class="ai-chat">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="chat-model-selector">
+                            <label for="modelSelect">
+                                <i class="fas fa-robot"></i>
+                                AI Model:
+                            </label>
+                            <select id="modelSelect" class="model-select">
+                                <option value="gemma-3-27b">Gemma 3 27B</option>
+                                <option value="gpt-4">GPT-4</option>
+                                <option value="claude-3">Claude 3</option>
+                                <option value="llama-3">Llama 3</option>
+                            </select>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="btn-small" id="clearChatBtn">
+                                <i class="fas fa-trash-alt"></i>
+                                Clear Chat
+                            </button>
+                            <button class="btn-small" id="exportChatBtn">
+                                <i class="fas fa-download"></i>
+                                Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-sender">MidGenAI</span>
+                                    <span class="message-time">Just now</span>
+                                </div>
+                                <div class="message-text">
+                                    Hello! I'm your AI assistant. I can help you with creative tasks, answer questions, and generate images. What would you like to do today?
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="input-wrapper">
+                            <textarea 
+                                id="chatInput" 
+                                class="chat-input" 
+                                placeholder="Type your message here... Press Enter to send, Shift+Enter for new line"
+                                rows="1"
+                            ></textarea>
+                            <div class="input-actions">
+                                <button class="input-action-btn" id="sendMessageBtn" title="Send message">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                                <button class="input-action-btn" id="attachBtn" title="Attach file">
+                                    <i class="fas fa-paperclip"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="input-footer">
+                            <div class="chat-stats">
+                                <span id="messageCount">1 message</span>
+                                <span id="contextLength">Context: 1/10</span>
+                            </div>
+                            <div class="chat-tips">
+                                <i class="fas fa-lightbulb"></i>
+                                Tip: I remember up to 10 messages for context
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-sidebar">
+                    <div class="sidebar-section">
+                        <h4>
+                            <i class="fas fa-bolt"></i>
+                            Quick Prompts
+                        </h4>
+                        <div class="quick-prompts">
+                            <button class="quick-prompt" data-prompt="Explain quantum computing in simple terms">
+                                Explain quantum computing
+                            </button>
+                            <button class="quick-prompt" data-prompt="Write a short poem about the ocean">
+                                Write an ocean poem
+                            </button>
+                            <button class="quick-prompt" data-prompt="What are the benefits of meditation?">
+                                Meditation benefits
+                            </button>
+                            <button class="quick-prompt" data-prompt="Create a business plan outline for a startup">
+                                Business plan outline
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h4>
+                            <i class="fas fa-history"></i>
+                            Recent Chats
+                        </h4>
+                        <div class="recent-chats" id="recentChats">
+                            <div class="recent-chat empty">
+                                <p>No recent chats yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Tab -->
+        <div class="tab-content" id="historyTab">
+            <div class="tab-header">
+                <h2 class="tab-title">
+                    <i class="fas fa-history"></i>
+                    History
+                </h2>
+                <p class="tab-subtitle">View your previous image generations and chat conversations</p>
+            </div>
+
+            <div class="history-container">
+                <div class="history-tabs">
+                    <button class="history-tab-btn active" data-history-type="images">
+                        <i class="fas fa-images"></i>
+                        Images
+                    </button>
+                    <button class="history-tab-btn" data-history-type="chats">
+                        <i class="fas fa-comments"></i>
+                        Chats
+                    </button>
+                </div>
+
+                <div class="history-content">
+                    <div class="history-section active" id="imagesHistory">
+                        <div class="history-empty" id="emptyImagesHistory">
+                            <div class="empty-icon">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <h4>No image history</h4>
+                            <p>Generated images will appear here</p>
+                        </div>
+                        <div class="history-images" id="historyImagesGrid">
+                            <!-- Image history will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="history-section" id="chatsHistory">
+                        <div class="history-empty" id="emptyChatsHistory">
+                            <div class="empty-icon">
+                                <i class="fas fa-comment"></i>
+                            </div>
+                            <h4>No chat history</h4>
+                            <p>Chat conversations will appear here</p>
+                        </div>
+                        <div class="history-chats" id="historyChatsList">
+                            <!-- Chat history will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div class="tab-content" id="settingsTab">
+            <div class="tab-header">
+                <h2 class="tab-title">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </h2>
+                <p class="tab-subtitle">Customize your MidGenAI experience</p>
+            </div>
+
+            <div class="settings-container">
+                <div class="settings-section">
+                    <h3>
+                        <i class="fas fa-user-cog"></i>
+                        Account Settings
+                    </h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label for="userName">Display Name</label>
+                            <input type="text" id="userName" placeholder="Enter your display name" value="Guest User">
+                        </div>
+                        <div class="setting-item">
+                            <label for="userEmail">Email Address</label>
+                            <input type="email" id="userEmail" placeholder="Enter your email">
+                        </div>
+                        <div class="setting-item">
+                            <label>Account Type</label>
+                            <div class="account-type">
+                                <span class="badge free">Free Plan</span>
+                                <button class="btn-small upgrade-btn">
+                                    <i class="fas fa-crown"></i>
+                                    Upgrade
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>
+                        <i class="fas fa-paint-brush"></i>
+                        Appearance
+                    </h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label>Theme</label>
+                            <div class="theme-selector">
+                                <button class="theme-btn active" data-theme="light">
+                                    <i class="fas fa-sun"></i>
+                                    Light
+                                </button>
+                                <button class="theme-btn" data-theme="dark">
+                                    <i class="fas fa-moon"></i>
+                                    Dark
+                                </button>
+                                <button class="theme-btn" data-theme="auto">
+                                    <i class="fas fa-adjust"></i>
+                                    Auto
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <label>Language</label>
+                            <select class="language-select">
+                                <option value="en">English</option>
+                                <option value="ar">Arabic</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>
+                        <i class="fas fa-bell"></i>
+                        Notifications
+                    </h3>
+                    <div class="settings-list">
+                        <div class="setting-toggle">
+                            <div class="toggle-label">
+                                <i class="fas fa-image"></i>
+                                <span>Image Generation Notifications</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-toggle">
+                            <div class="toggle-label">
+                                <i class="fas fa-comment"></i>
+                                <span>Chat Response Notifications</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-toggle">
+                            <div class="toggle-label">
+                                <i class="fas fa-envelope"></i>
+                                <span>Email Updates</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="btn-primary" id="saveSettingsBtn">
+                        <i class="fas fa-save"></i>
+                        Save Settings
+                    </button>
+                    <button class="btn-secondary" id="resetSettingsBtn">
+                        <i class="fas fa-undo"></i>
+                        Reset to Defaults
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon">🤖</div>
+                    <span class="logo-text">MidGenAI</span>
+                </div>
+                <p class="footer-tagline">Creating with artificial intelligence</p>
+            </div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+                <a href="#" class="footer-link">Support</a>
+                <a href="#" class="footer-link">API Documentation</a>
+            </div>
+            <div class="footer-copyright">
+                <p>© 2024 MidGenAI. All rights reserved.</p>
+                <p class="footer-note">Powered by advanced AI models</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="api-service.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
